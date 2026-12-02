@@ -1,0 +1,45 @@
+# Uses the same Docker-enabled Alpine runner and Swarm infrastructure as OCDO.
+before_script:
+  - apk --no-cache add py3-pip python3 curl openssh-client
+  - python3 -m venv "$HOME/.venv"
+  - export PATH="$HOME/.venv/bin:$PATH"
+  - pip3 install pyyaml
+  - mkdir -p "$HOME/.docker"
+  - printf '%s' "$DOCKER_AUTH_CONFIG" > "$HOME/.docker/config.json"
+
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - docker build --platform linux/amd64 -t sc-registry.fredhutch.org/tda-training:$CI_COMMIT_SHORT_SHA .
+    # Publish the commit image so the test service can pull it on any runner.
+    - docker push sc-registry.fredhutch.org/tda-training:$CI_COMMIT_SHORT_SHA
+
+test:
+  stage: test
+  services:
+    - name: sc-registry.fredhutch.org/tda-training:$CI_COMMIT_SHORT_SHA
+      alias: tda-training
+  script:
+    - curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 --output /dev/null http://tda-training:80/
+
+deploy:
+  stage: deploy
+  only:
+    refs:
+      - main
+  script:
+    - docker pull sc-registry.fredhutch.org/tda-training:$CI_COMMIT_SHORT_SHA
+    - docker tag sc-registry.fredhutch.org/tda-training:$CI_COMMIT_SHORT_SHA sc-registry.fredhutch.org/tda-training:latest
+    - docker push sc-registry.fredhutch.org/tda-training:latest
+    - curl -fsSLo build_helper.py https://raw.githubusercontent.com/FredHutch/swarm-build-helper/main/build_helper.py
+    - printf '%s' "$SC_SWARM_CICD_SSH_KEY" | base64 -d > ./sc_swarm_cicd_ssh_key
+    - chmod 0400 ./sc_swarm_cicd_ssh_key
+    - python3 build_helper.py docker-compose.yml > stack.yml
+    - ssh -i ./sc_swarm_cicd_ssh_key -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@sc-swarm-mgr.fhcrc.org docker stack deploy --with-registry-auth -c - tda-training < stack.yml
+  after_script:
+    - rm -f ./sc_swarm_cicd_ssh_key

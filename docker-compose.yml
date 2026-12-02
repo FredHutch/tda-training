@@ -1,0 +1,20 @@
+version: '3.3'
+services:
+  tda-training:
+    image: sc-registry.fredhutch.org/tda-training:latest
+    networks:
+      - sc-swarm-net
+    deploy:
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.tda-training.rule=Host(`tda-training.fredhutch.org`)"
+        - "traefik.http.routers.tda-training.entrypoints=web,web-secured"
+        - "traefik.http.routers.tda-training.service=tda-training"
+        - "traefik.http.services.tda-training.loadbalancer.server.port=80"
+        - "traefik.http.routers.tda-training.tls=true"
+
+networks:
+  sc-swarm-net:
+    external: true
