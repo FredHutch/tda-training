@@ -1,0 +1,27 @@
+{% import "macros/sidebar.html" as sidebar %}
+{% import "macros/headings.html" as h %}
+{% extends "training-base.html" %}
+{% block training_content %}
+<div class="container">
+  <div class="row">
+    <!-- Main Content -->
+    <div class="col-lg-8 col-12 p-4">
+      <h1>{{ page.title }}</h1>
+      <h4 class="pb-3" style="font-weight: 300;">{{ page.extra.main_subtitle }}</h4>
+
+      {% if page.content %}
+      <div class="learning">
+      {{ page.content | safe }}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4 col-12 p-4">
+      {% if page.extra.sidebar_sections %}
+        {{ sidebar::render_sidebar_sections(sections=page.extra.sidebar_sections) }}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock content %}
