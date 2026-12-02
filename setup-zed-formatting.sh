@@ -4,7 +4,8 @@
 # This script configures Zed editor for automatic format-on-save with djLint
 # Uses uv for Python package management
 
-set -e
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 echo "🚀 Setting up Zed HTML/Jinja template formatting..."
 
@@ -18,18 +19,12 @@ fi
 PROJECT_DIR=$(pwd)
 SCRIPT_PATH="$PROJECT_DIR/scripts/djlint-format.sh"
 
-# Function to check if a command exists
-command_exists() {
-    command -v "$1" >/dev/null 2>&1
-}
-
 # Ensure scripts directory exists
 mkdir -p scripts
 
-# Make sure the djlint-format script is executable
+# Make sure the djlint-format script exists
 if [ -f "$SCRIPT_PATH" ]; then
-    chmod +x "$SCRIPT_PATH"
-    echo "✅ djLint wrapper script is executable"
+    echo "✅ djLint wrapper script found"
 else
     echo "❌ djLint wrapper script not found at $SCRIPT_PATH"
     exit 1
@@ -45,8 +40,8 @@ fi
 # Create .zed directory if it doesn't exist
 mkdir -p .zed
 
-# Update the settings file with the correct absolute path
-cat > .zed/settings.json << EOF
+# Use a relative path so the settings work when the repository is moved.
+cat > .zed/settings.json << 'EOF'
 {
   // Zed project settings for HTML formatting with Jinja templating
   "format_on_save": "on",
@@ -63,8 +58,8 @@ cat > .zed/settings.json << EOF
       "tab_size": 2,
       "formatter": {
         "external": {
-          "command": "$SCRIPT_PATH",
-          "arguments": []
+          "command": "bash",
+          "arguments": ["./scripts/djlint-format.sh"]
         }
       }
     },
@@ -73,8 +68,8 @@ cat > .zed/settings.json << EOF
       "tab_size": 2,
       "formatter": {
         "external": {
-          "command": "$SCRIPT_PATH",
-          "arguments": []
+          "command": "bash",
+          "arguments": ["./scripts/djlint-format.sh"]
         }
       }
     }
@@ -99,12 +94,12 @@ cat > .zed/settings.json << EOF
 }
 EOF
 
-echo "✅ Updated Zed settings with absolute script path"
+echo "✅ Updated Zed settings with project-relative script path"
 
 # Test the formatter
 echo "🧪 Testing the formatter..."
 TEST_HTML='<div class="test">{{ variable }}</div>'
-FORMATTED=$(echo "$TEST_HTML" | "$SCRIPT_PATH")
+FORMATTED=$(echo "$TEST_HTML" | bash "$SCRIPT_PATH")
 
 if [ $? -eq 0 ]; then
     echo "✅ Formatter test passed"
@@ -116,7 +111,7 @@ else
 fi
 
 # Check djlint version
-DJLINT_VERSION=$(djlint --version 2>/dev/null || echo "unknown")
+DJLINT_VERSION=$(uv run --locked --group formatting djlint --version)
 echo "📋 djLint version: $DJLINT_VERSION"
 
 echo ""
@@ -130,13 +125,13 @@ echo "4. Your HTML will be automatically formatted with djLint!"
 echo ""
 echo "🔧 Configuration files created/updated:"
 echo "   - .zed/settings.json (Zed project settings)"
-echo "   - scripts/djlint-format.sh (djLint wrapper script)"
-echo "   - .djlintrc (djLint configuration)"
+echo "   - scripts/djlint-format.sh (existing djLint wrapper script)"
+echo "   - pyproject.toml (existing djLint configuration)"
 echo ""
 echo "📦 Package management:"
-echo "   - djLint installed via uv tool install"
+echo "   - djLint installed in the project .venv via uv sync"
 echo "   - Version: $DJLINT_VERSION"
-echo "   - Location: $(which djlint)"
+echo "   - Location: $PROJECT_DIR/.venv"
 echo ""
 echo "📝 Format-on-save is now enabled for:"
 echo "   - HTML files with Jinja templating"
@@ -144,9 +139,8 @@ echo "   - Proper indentation (2 spaces)"
 echo "   - Template tag spacing"
 echo "   - Attribute alignment"
 echo ""
-echo "💡 Pro tip: You can also manage djLint with these uv commands:"
-echo "   uv tool upgrade djlint    # Upgrade djLint"
-echo "   uv tool uninstall djlint  # Remove djLint"
-echo "   uv tool list              # List installed tools"
+echo "💡 Useful commands:"
+echo "   uv sync --locked --group formatting"
+echo "   uv run --locked --group formatting djlint --version"
 echo ""
 echo "Happy formatting in Zed! 🎉"

@@ -2,12 +2,38 @@
 
 ## Getting Started
 
-1. Install Zola: https://www.getzola.org/documentation/getting-started/installation/.
-   If you are using macOS please use `brew`.
+1. Install [Zola](https://www.getzola.org/documentation/getting-started/installation/).
+   On macOS, use `brew install zola` (or `brew upgrade zola` if already installed).
+   The site targets Zola 0.23.x and has been tested with **0.23.6**.
 
 2. Clone this repo, `cd` into it, and run `zola serve`.
 
 3. Navigate to <http://localhost:1111/> to see the site.
+
+Python and uv are only needed for the optional template-formatting tools below,
+not to build or serve the site.
+
+## Checking the site
+
+```sh
+zola build
+zola check --skip-external-links
+```
+
+Run `zola check` without the flag to also check external Markdown links. That
+requires network access and may report unavailable or access-restricted sites.
+The link checker does not validate every URL in templates or TOML content fields.
+
+### Compatibility notes
+
+- Zola 0.22 replaced the old `highlight_code` setting with a
+  `[markdown.highlighting]` table. Heading anchors belong under `[markdown]`.
+- Zola 0.23 uses Tera 2 components instead of macros and imports. Shared
+  components live in `templates/components/`; pass their context explicitly.
+  These templates do not support Zola 0.22 or earlier.
+- `config.toml` is still supported by Zola; renaming it is not required.
+- The production `base_url` is still `https://ocdo.fredhutch.org/dasl`.
+  Confirm this deployment URL before publishing this copied site.
 
 ## Making changes
 
@@ -67,4 +93,35 @@ This only concerns you if you are editing `*.html` files.
 
 In addition, you do not need to worry about this if you have pure HTML in the `*.html` files you're editing.
 
-To use the tools run `./install-formatting.sh`, which will install [uv](https://docs.astral.sh/uv/) to install a python package [djlint](https://pypi.org/project/djlint/). If those tools are already installed, they won't be reinstalled. If the installation succeeds, upon saving `*.html` files you will see better formatting for files that contain both html and jinja.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first
+(`brew install uv` on macOS), then run:
+
+```sh
+bash ./install-formatting.sh
+```
+
+This installs [djLint](https://pypi.org/project/djlint/) into the project's
+`.venv` using `uv.lock`, tests the formatter, and writes `.zed/settings.json`
+(backing up any existing settings). It does not install or replace global Python
+tools. Python 3.11 or newer is required; uv can download a suitable interpreter
+if one is not installed.
+
+Dependencies and djLint options live in `pyproject.toml`. The old `uv.toml` was
+not valid uv configuration and has been replaced. To install the formatter
+without configuring Zed:
+
+```sh
+uv sync --locked --group formatting
+```
+
+To check the tooling, including building a temporary copy of the site after
+formatting every template:
+
+```sh
+uv run --locked --group formatting python scripts/test-tooling.py
+```
+
+To upgrade djLint deliberately, update its pin in `pyproject.toml`, run
+`uv lock`, and rerun the tooling check. Commit `pyproject.toml` and `uv.lock`
+together. Generated site files, virtual environments, and local Zed settings
+are ignored by Git.

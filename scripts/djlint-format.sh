@@ -1,24 +1,11 @@
 #!/bin/bash
 
-# djLint wrapper script for Zed editor integration
-# This script reads HTML content from stdin, formats it with djLint, and outputs to stdout
+# Zed passes the buffer on stdin and expects only formatted HTML on stdout.
+set -euo pipefail
 
-set -e
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_DIR"
 
-# Create a temporary file with .html extension so djLint recognizes it properly
-TEMP_FILE=$(mktemp).html
-trap 'rm -f $TEMP_FILE' EXIT
-
-# Read from stdin and write to temp file
-cat > "$TEMP_FILE"
-
-# Format with djLint and output to stdout
-uv tool run djlint "$TEMP_FILE" \
-  --reformat \
-  --quiet \
-  --profile=jinja \
-  --indent=2 \
-  --preserve-blank-lines \
-  --configuration=uv.toml || true
-
-cat "$TEMP_FILE"
+# Running from the project root discovers [tool.djlint] in pyproject.toml.
+# Stdin mode needs no temporary file and propagates formatter failures to Zed.
+exec uv run --locked --group formatting djlint - --reformat --quiet

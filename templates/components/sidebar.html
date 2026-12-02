@@ -1,4 +1,4 @@
-{% macro contact_us() %}
+{% component sidebar.contact_us() %}
   {% set content = load_data(path="data/sidebar.toml") %}
   <div class="sidebar-section contact-us py-3">
     <h3>{{ content.contact_us.title }}</h3>
@@ -21,9 +21,9 @@
       </div>
     {% endfor %}
   </div>
-{% endmacro contact_us %}
+{% endcomponent sidebar.contact_us %}
 
-{% macro research_scientists() %}
+{% component sidebar.research_scientists() %}
   {% set content = load_data(path="data/sidebar.toml") %}
   <div class="sidebar-section research-scientists py-3">
     <h3>{{ content.research_scientists.title }}</h3>
@@ -45,9 +45,9 @@
       </div>
     {% endfor %}
   </div>
-{% endmacro research_scientists %}
+{% endcomponent sidebar.research_scientists %}
 
-{% macro need_help() %}
+{% component sidebar.need_help() %}
   {% set content = load_data(path="data/sidebar.toml") %}
   <div class="sidebar-section need-help py-3">
     <h3>{{ content.need_help.title }}</h3>
@@ -56,13 +56,13 @@
         <h5 class="card-title">
           <a href="{% if 'http' in s.url %}{{ s.url }}{% else %}{{ get_url(path=s.url) }}{% endif %}">{{ s.title }}</a>
         </h5>
-        <p class="card-text">{{ s.text }}</p>
+        <p>{{ s.text }}</p>
       </div>
     {% endfor %}
   </div>
-{% endmacro need_help %}
+{% endcomponent sidebar.need_help %}
 
-{% macro events() %}
+{% component sidebar.events() %}
   {% set content = load_data(path="data/sidebar.toml") %}
   <div class="sidebar-section events py-3">
     <h4>{{ content.events.title }}</h4>
@@ -84,9 +84,9 @@
       {% endfor %}
     </div>
   </div>
-{% endmacro events %}
+{% endcomponent sidebar.events %}
 
-{% macro top_card(context) %}
+{% component sidebar.top_card(context) %}
   <div class="sidebar-section top_card py-3">
     <div class="card border-0">
       <div class="card-body">
@@ -95,9 +95,9 @@
       </div>
     </div>
   </div>
-{% endmacro top_card %}
+{% endcomponent sidebar.top_card %}
 
-{% macro image_cards(context) %}
+{% component sidebar.image_cards(context) %}
   <div class="sidebar-section image_cards py-3">
     <div class="card shadow-sm pb-1 my-2">
       <img src="{{ context.image_card.image }}" class="card-img-top" />
@@ -107,9 +107,9 @@
       </div>
     </div>
   </div>
-{% endmacro image_cards %}
+{% endcomponent sidebar.image_cards %}
 
-{% macro link_cards(context) %}
+{% component sidebar.link_cards(context) %}
   <div class="sidebar-section link_cards py-3">
     <div class="card shadow-sm pb-1 my-2">
       <div class="card-body">
@@ -127,31 +127,26 @@
       </div>
     </div>
   </div>
-{% endmacro link_cards %}
+{% endcomponent sidebar.link_cards %}
 
-{% macro render_sidebar_sections(sections) %}
-  {% if section is defined and section.extra is defined %}
-    {% set context = section.extra %}
-  {% else %}
-    {% set context = page.extra %}
-  {% endif %}
+{% component sidebar.sections(sections, context) %}
   <aside class="sidebar">
     {% for section_name in sections %}
       {% if section_name == "top_card" %}
-        {{ sidebar::top_card(context=context) }}
+        {{ <sidebar.top_card context={context} /> }}
       {% elif section_name == "image_cards" %}
-        {{ sidebar::image_cards(context=context) }}
+        {{ <sidebar.image_cards context={context} /> }}
       {% elif section_name == "link_cards" %}
-        {{ sidebar::link_cards(context=context) }}
+        {{ <sidebar.link_cards context={context} /> }}
       {% elif section_name == "contact_us" %}
-        {{ sidebar::contact_us() }}
+        {{ <sidebar.contact_us /> }}
       {% elif section_name == "research_scientists" %}
-        {{ sidebar::research_scientists() }}
+        {{ <sidebar.research_scientists /> }}
       {% elif section_name == "need_help" %}
-        {{ sidebar::need_help() }}
+        {{ <sidebar.need_help /> }}
       {% elif section_name == "events" %}
-        {{ sidebar::events() }}
+        {{ <sidebar.events /> }}
       {% endif %}
     {% endfor %}
   </aside>
-{% endmacro render_sidebar_sections %}
+{% endcomponent sidebar.sections %}

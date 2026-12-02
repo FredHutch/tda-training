@@ -47,7 +47,7 @@
       <div class="collapse navbar-collapse justify-content-end"
            id="navbarContent">
         <!-- Extract end_path globally for use in nav comparisons -->
-        {% set_global parts = current_path | trim_end_matches(pat="/") | split(pat="/") %}
+        {% set_global parts = current_path | trim_end(pat="/") | split(pat="/") %}
         {% set_global last_part = parts | last %}
         {% set_global end_path = last_part ~ "/" %}
         

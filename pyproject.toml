@@ -1,0 +1,17 @@
+[project]
+name = "tda-training"
+version = "1.0.0"
+description = "Formatting tools for the TDA training website"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+formatting = ["djlint==1.54.2"]
+
+[tool.uv]
+package = false
+
+[tool.djlint]
+profile = "jinja"
+indent = 2
+preserve_blank_lines = true

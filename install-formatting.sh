@@ -1,9 +1,10 @@
 #!/bin/bash
 
 # One-command installer for Zed HTML/Jinja template formatting
-# This script installs uv, djlint, and configures everything for format-on-save
+# This script installs project-local djLint and configures format-on-save.
 
-set -e
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 echo "🚀 Installing complete Zed HTML/Jinja formatting setup..."
 echo ""
@@ -19,27 +20,13 @@ if [ ! -f "config.toml" ]; then
     exit 1
 fi
 
-# Step 1: Install uv if not present
-echo "📦 Step 1: Installing uv..."
+# Step 1: Check uv without installing software outside the project.
+echo "📦 Step 1: Checking uv..."
 if ! command_exists uv; then
-    echo "Installing uv package manager..."
-    if command_exists curl; then
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        # Source the updated PATH
-        export PATH="$HOME/.cargo/bin:$PATH"
-        # Also add to current session PATH
-        if [ -f "$HOME/.cargo/env" ]; then
-            source "$HOME/.cargo/env"
-        fi
-    elif command_exists brew; then
-        brew install uv
-    else
-        echo "❌ Cannot install uv automatically. Please install uv first:"
-        echo "   curl -LsSf https://astral.sh/uv/install.sh | sh"
-        echo "   Then re-run this script."
-        exit 1
-    fi
-    echo "✅ uv installed successfully"
+    echo "❌ Install uv first: https://docs.astral.sh/uv/getting-started/installation/"
+    echo "   On macOS: brew install uv"
+    echo "   Then re-run this script."
+    exit 1
 else
     echo "✅ uv already installed"
 fi
@@ -47,15 +34,14 @@ fi
 # Step 2: Install djLint with uv
 echo ""
 echo "🐍 Step 2: Installing djLint..."
-uv tool install djlint --force
-echo "✅ djLint installed with uv"
+uv sync --locked --group formatting
+echo "✅ djLint installed in the project .venv"
 
 # Step 3: Run the Zed setup
 echo ""
 echo "⚙️ Step 3: Configuring Zed editor settings..."
 if [ -f "setup-zed-formatting.sh" ]; then
-    chmod +x setup-zed-formatting.sh
-    ./setup-zed-formatting.sh
+    bash ./setup-zed-formatting.sh
 else
     echo "❌ setup-zed-formatting.sh not found. Please ensure all files are present."
     exit 1
@@ -78,8 +64,8 @@ echo "   3. Save the file (Cmd/Ctrl+S)"
 echo "   4. Watch automatic formatting happen!"
 echo ""
 echo "💡 Useful commands:"
-echo "   uv tool upgrade djlint    # Upgrade djLint"
-echo "   uv tool list              # List installed tools"
-echo "   ./test-formatting.sh      # Test the setup"
+echo "   uv sync --locked --group formatting"
+echo "   uv run --locked --group formatting djlint --version"
+echo "   uv run --locked --group formatting python scripts/test-tooling.py"
 echo ""
 echo "🎉 Happy formatting in Zed!"

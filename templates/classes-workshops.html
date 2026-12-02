@@ -1,5 +1,4 @@
-{% import "macros/sidebar.html" as sidebar %} {% import "macros/headings.html"
-as h %} {% extends "training-base.html" %} {% block training_content %}
+{% extends "training-base.html" %} {% block training_content %}
 <div class="container">
   <div class="row">
     <!-- Main Content -->
@@ -12,7 +11,7 @@ as h %} {% extends "training-base.html" %} {% block training_content %}
       <!-- Sections -->
       {% for course in page.extra.courses %}
       <div class="card-body py-4">
-        {{ h::heading(text=course.title, level=3, class="card-title") }}
+        {{ <heading text={course.title} level={3} class="card-title" /> }}
         <hr
           style="background-color:{{ page.extra.color }};
                        height: 4px;
@@ -98,8 +97,8 @@ as h %} {% extends "training-base.html" %} {% block training_content %}
 
     <!-- Sidebar -->
     <div class="col-lg-4 col-12 p-4">
-      {% if page.extra.sidebar_sections %} {{
-      sidebar::render_sidebar_sections(sections=page.extra.sidebar_sections) }}
+      {% if page.extra.sidebar_sections %}
+      {{ <sidebar.sections sections={page.extra.sidebar_sections} context={page.extra} /> }}
       {% endif %}
     </div>
   </div>

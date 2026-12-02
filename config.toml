@@ -12,9 +12,10 @@ build_search_index = true
 [link_checker]
 internal_level = "warn"
 
-[markdown.highlighting]
-highlight_code = true
+[markdown]
 insert_anchor_links = "right"
+
+[markdown.highlighting]
 theme = "github-dark"
 
 [search]
