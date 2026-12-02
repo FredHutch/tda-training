@@ -1,5 +1,5 @@
 # The URL the site will be built for
-base_url = "https://ocdo.fredhutch.org/dasl"
+base_url = "https://tda-training.fredhutch.org"
 
 default_language = "en"
 

@@ -90,8 +90,8 @@ function escapeRegExp(string) {
 function formatSearchResultItem(item, terms) {
   // Convert absolute URLs to relative URLs for local development
   var url = item.item.url || item.item.ref || "#";
-  if (url.startsWith("https://ocdo.fredhutch.org")) {
-    url = url.replace("https://ocdo.fredhutch.org", "");
+  if (url.startsWith("https://tda-training.fredhutch.org")) {
+    url = url.replace("https://tda-training.fredhutch.org", "");
     if (url === "") {
       url = "./";
     }
@@ -118,7 +118,7 @@ function initSearch() {
   var initFuse = async function () {
     if (fuse === undefined) {
       try {
-        var response = await fetch("/dasl/search_index.en.json");
+        var response = await fetch("/search_index.en.json");
         var searchData = await response.json();
 
         // Fuse.js options for whole word matching

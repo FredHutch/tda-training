@@ -184,7 +184,7 @@ offered = "(offered winter)"
 
 [extra.top_card]
 title = "Wondering if the classes fit in your schedule?"
-text_md = "[Look at the class schedule here ! >>>](/dasl/courses/)"
+text_md = "[Look at the class schedule here ! >>>](/courses/)"
 
 [extra.image_card]
 title = "Did you know?"

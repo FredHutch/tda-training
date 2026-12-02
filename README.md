@@ -32,8 +32,9 @@ The link checker does not validate every URL in templates or TOML content fields
   components live in `templates/components/`; pass their context explicitly.
   These templates do not support Zola 0.22 or earlier.
 - `config.toml` is still supported by Zola; renaming it is not required.
-- The production `base_url` is still `https://ocdo.fredhutch.org/dasl`.
-  Confirm this deployment URL before publishing this copied site.
+- The production `base_url` is `https://tda-training.fredhutch.org`. Internal
+  links are root-relative (for example `/courses/`), so the site must be served
+  from the root of that domain.
 
 ## Making changes
 
