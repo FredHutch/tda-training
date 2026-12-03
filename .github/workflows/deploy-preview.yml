@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
     env:
       PREVIEW_NUM: "${{ github.event.pull_request.number }}"
-      BASE_URL: "https://deploy-preview-${{ github.event.pull_request.number }}--reliable-unicorn-feb93e.netlify.app"
+      BASE_URL: "https://deploy-preview-${{ github.event.pull_request.number }}--willowy-chebakia-762028.netlify.app"
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
