@@ -1,0 +1,52 @@
+on:
+  pull_request:
+    branches: [main]
+
+name: Zola Deploy Preview
+
+jobs:
+  build-deploy-preview:
+    # Deploy a preview only if the PR is not from a fork
+    if: github.event.pull_request.head.repo.fork != true
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PREVIEW_NUM: "${{ github.event.pull_request.number }}"
+      BASE_URL: "https://deploy-preview-${{ github.event.pull_request.number }}--reliable-unicorn-feb93e.netlify.app"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install Zola
+        uses: taiki-e/install-action@v2
+        with:
+          tool: zola@0.23.6
+
+      - name: Build site
+        run: |
+          zola build --force \
+            --base-url "${BASE_URL}" \
+            --output-dir public
+          test -f public/index.html
+
+      - name: Deploy Preview to Netlify as preview
+        id: netlify-deploy
+        uses: nwtgck/actions-netlify@v4.0
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        with:
+          publish-dir: "./public"
+          production-deploy: false
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: |
+            Deploy from GHA: ${{ github.event.pull_request.title }}
+          alias: deploy-preview-${{ github.event.pull_request.number }}
+          enable-pull-request-comment: true
+          enable-commit-comment: false
+          enable-commit-status: true
+          overwrites-pull-request-comment: true
+        timeout-minutes: 1
