@@ -10,7 +10,7 @@
 
 3. Navigate to <http://localhost:1111/> to see the site.
 
-Python and uv are only needed for the optional template-formatting tools below,
+Python and `uv` are only needed for the optional template-formatting tools below,
 not to build or serve the site.
 
 ## Checking the site
