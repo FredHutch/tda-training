@@ -14,7 +14,7 @@ sidebar_sections = ["top_card", "need_help"]
 hero_title = "Welcome to TDA Training"
 
 hero_subtitle = """
-The home of Training and Enablement efforts from the Fred Hutch Translational Data Acclerator"""
+The home of Training for the Fred Hutch Translational Data Acclerator"""
 
 main_title = """We offer training for members of the Fred Hutch Cancer Consortium"""
 

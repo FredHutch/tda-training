@@ -37,7 +37,7 @@ navbar_links = [
   { title = "Mailing List", url = "/connect/" },
   { title = "FAQ", url = "/faq/" },
   { title = "About Us", url = "https://accelerator.fredhutch.org/team/", external = true },
-  { title = "Events", url = "https://centernet.fredhutch.org/u/data-science-lab/resources/events-calendar.html", external = true },
+  { title = "Events", url = "https://centernet.fredhutch.org/u/tda/resources.html", external = true },
 ]
 
 training_nav = [
