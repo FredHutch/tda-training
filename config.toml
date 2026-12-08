@@ -35,6 +35,7 @@ index_format = "fuse_json"
 navbar_links = [
   { title = "Training", url = "/courses/" },
   { title = "Mailing List", url = "/connect/" },
+  { title = "Participation Guidelines", url = "/participation-guidelines/" },
   { title = "FAQ", url = "/faq/" },
   { title = "About Us", url = "https://accelerator.fredhutch.org/team/", external = true },
   { title = "Events", url = "https://centernet.fredhutch.org/u/tda/resources.html", external = true },
