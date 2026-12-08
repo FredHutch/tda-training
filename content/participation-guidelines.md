@@ -4,12 +4,12 @@ template = "learning.html"
 
 [extra]
 main_title = """Community Participation Guidelines"""
-main_subtitle = """Fred Hutch Data Science Lab events are safe for all."""
+main_subtitle = """Fred Hutch Translational Data Accelerator events are safe for all."""
 +++
 
 (Adapted from [Mozilla Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/))
 
-DaSL Community Studios are a safe space to learn, teach, and ask questions of each other. In order to make DaSL Community Studios welcome to all, we provide these Participation Guidelines. Please note that these guidelines are a supplement to (and not a replacement of) Fred Hutch’s [Standards of Conduct](https://www.fredhutch.org/en/about/about-the-hutch/accountability-impact/standards-of-conduct.html) while participating in Community Studios related activities.
+Translational Data Accelerator Events are a safe space to learn, teach, and ask questions of each other. In order to make these events welcome to all, we provide these Participation Guidelines. Please note that these guidelines are a supplement to (and not a replacement of) Fred Hutch’s [Standards of Conduct](https://www.fredhutch.org/en/about/about-the-hutch/accountability-impact/standards-of-conduct.html) while participating in Community Studios related activities.
 
 These guidelines aim to support a community where all people should feel safe to participate, introduce new ideas and inspire others, regardless of:
 

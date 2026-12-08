@@ -34,11 +34,11 @@ index_format = "fuse_json"
 [extra]
 navbar_links = [
   { title = "Training", url = "/courses/" },
-  { title = "Community", url = "/community/" },
   { title = "Mailing List", url = "/connect/" },
+  { title = "Participation Guidelines", url = "/participation-guidelines/" },
   { title = "FAQ", url = "/faq/" },
-  { title = "About Us", url = "https://ocdo.fredhutch.org/about.html", external = true },
-  { title = "Events", url = "https://centernet.fredhutch.org/u/data-science-lab/resources/events-calendar.html", external = true },
+  { title = "About Us", url = "https://accelerator.fredhutch.org/team/", external = true },
+  { title = "Events", url = "https://centernet.fredhutch.org/u/tda/resources.html", external = true },
 ]
 
 training_nav = [
