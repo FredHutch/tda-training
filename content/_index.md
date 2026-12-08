@@ -11,14 +11,14 @@ template = "index.html"
 [extra]
 sidebar_sections = ["top_card", "need_help"]
 
-hero_title = "Welcome to the Data Science Lab"
+hero_title = "Welcome to TDA Training"
 
 hero_subtitle = """
-The home of Training and Community efforts from the Fred Hutch OCDO"""
+The home of Training and Enablement efforts from the Fred Hutch Translational Data Acclerator"""
 
 main_title = """We offer training for members of the Fred Hutch Cancer Consortium"""
 
-main_text_md = """The Fred Hutch Data Science Lab (DaSL) is a collaborative effort between a variety of experts in biomedical data science training and education and the Office of the Chief Data Officer ([OCDO](https://ocdo.fredhutch.org)) at Fred Hutch. We jointly release a variety of training, education, software and tooling that supports data science education in a number of scientific areas that are broadly applicable across the world. These resources are supplemented and focused on Fred Hutch by the [OCDO Training & Community](https://ocdo.fredhutch.org/training.html) group."""
+main_text_md = """Translational Data Accelerator Training releases a variety of training, education, software and tooling that supports data science education in a number of scientific areas that are broadly applicable across the world, including the CARDS (Clinical And Research Data System) system."""
 
 [[extra.cards]]
 title = "Explore our classes and workshops"
@@ -28,19 +28,11 @@ underline_color = "bright-blue"
 url = "/courses/"
 
 [[extra.cards]]
-title = "Find a community to learn or work with"
-text = """Join a weekly informal coworking session so you don’t have to data science alone."""
-img = "images/learning-comm.png"
-underline_color = "vivid-yellow"
-url = "/community/"
-
-[[extra.cards]]
 title = "Join our Mailing List"
 text = """Keep up to date with courses, workshops, and other fun stuff."""
 img = "images/envelope-open-regular-full.svg"
 underline_color = "dark-navy"
 url = "/connect/"
-
 
 [[extra.cards]]
 title = "Teach Yourself"
@@ -84,6 +76,6 @@ text_md = """If you need a little help troubleshooting, finding the right resour
 
 # Who are we?
 
-We are part of the Office of the Chief Data Officer (OCDO) at Fred Hutch. We offer hands-on help to anyone in the Fred Hutch, UW, or Seattle Children’s community. If you’re not a member of those communities, [**email us anyway**](mailto:data@fredhutch.org) and we’ll see if we can help you out.
+We are part of the Translational Data Accelerator at Fred Hutch. We offer hands-on help to anyone in the Fred Hutch, UW, or Seattle Children’s community. If you’re not a member of those communities, [**email us anyway**](mailto:data@fredhutch.org) and we’ll see if we can help you out.
 
-[Read more about us >>](https://ocdo.fredhutch.org)
+[Read more about us >>](https://accelerator.fredhutch.org)
