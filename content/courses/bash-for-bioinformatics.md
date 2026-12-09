@@ -15,7 +15,7 @@ If so, this course is for you! We will learn enough bash scripting to do useful 
 
 We recommend folks to have background in [Intro to Command Line](/courses/intro-to-command-line) and [Intro to FH Cluster Computing](/courses/intro-fh-cluster), which are offered the two weeks before this course."""
 
-registration_link = "https://forms.gle/xnS3G2SWKMpW9eRm7"
+#registration_link = "https://forms.gle/xnS3G2SWKMpW9eRm7"
 course_materials_link = "https://bashforbio.netlify.app"
 
 [extra.class_information]

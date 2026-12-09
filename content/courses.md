@@ -19,8 +19,6 @@ text_md = """We offer courses year-round, and below is our the weekly schedule b
 
 Confused about where to start? Take a look at the [Class Catalog](/classes-workshops/) to see how the courses are sequenced.
 
-We are also hosting an in-person social with free lunch before the Fall Quarter to present what we have to offer for the school year on  September 9th, Noon - 1pm PT. [Register Here!](https://forms.gle/2BLjEYa8wrziRcP8A).
-
 We encourage students to take two classes with us to be eligible for our 1:1 mentorship program for our [Summer Capstone Project](/summer-capstone-project/) in Summer 2027. 
 """
 
@@ -33,27 +31,27 @@ row_md = [
   "[Bash for Bioinformatics](@/courses/bash-for-bioinformatics.md)",
   "[Intro to Python](@/courses/intro-to-python.md)",
   "[Intro to SQL](@/courses/intro-to-sql.md)",
-  ""
+  "No Events"
 ]
 
 [[extra.yeartable.quarters]]
 quarter_md = "[Winter Quarter 2027](/courses/#season-winter-2027)"
 row_md = [
   "[Intermediate R](@/courses/intermediate-r.md)",
-  "[Bioconductor for Genomics](@/courses/bioconductor.md)",
+  "[GitHub for Reproducible Research](@/courses/github-research.md)",
   "[Intermediate Python](@/courses/intermediate-python.md)",
-  "[Intro to Python](@/courses/intro-to-python.md)",
-  "Reproducible Research Workshops"
+  "Data Deep Dives (See Below)",
+  "No events"
 ]
 
 [[extra.yeartable.quarters]]
 quarter_md = "[Spring Quarter 2027](/courses/#season-spring-2027)"
 row_md = [
-  "New Course: Leveraging AI in Data Science",
-  "[Intro to R](@/courses/intro-to-r.md)",
-  "[Machine Learning for Python](@/courses/machine-learning-python.md)",
   "TBD",
-  "Scalable Computing Workshops"
+  "[Bioconductor for Genomics](@/courses/bioconductor.md)",
+  "[Machine Learning for Python](@/courses/machine-learning-python.md)",
+  "Data Deep Dives (See Below)",
+  "No Events"
 ]
 
 
@@ -61,7 +59,7 @@ row_md = [
 title = "Fall 2026"
 anchor = "#fall"
 brief = "Start your Fall off with our intro courses and workshops. Courses marked with an asterisk (*) have a prerequisite (see course page for more info)."
-text_md = """### Data Science Programming
+text_md = """### Data Science Programming Courses
 
 - [Intro to R](/courses/intro-to-r/): Sept 21 - Nov 2, 2026
 - [Intro to Python](/courses/intro-to-python/): Sept 23 - Nov 4, 2026
@@ -78,46 +76,42 @@ text_md = """### Data Science Programming
 
 [[extra.seasons]]
 title = "Winter 2027"
-brief = "We continue our learning with Intermediate R and Python courses. Courses marked with an asterisk (*) have a prerequisite (see course page for more info)."
-text_md = """### Data Science Programming Classes
+brief = "We continue our learning with Intermediate R and Python courses. Courses marked with an asterisk (*) have a prerequisite (see course page for more info). "
+text_md = """### Data Science Programming Courses
 
 - [Intermediate R(*)](/courses/intermediate-r/): Jan 25 - March 8, 2027
-- [Intro to Python](/courses/intro-to-python/): Jan 26 - March 9, 2027
 - [Intermediate Python(*)](/courses/intermediate-python/): Jan 27 - March 10, 2027
-- [Bioconductor for Genomics(*)](/courses/bioconductor/) Jan 28 - March 11, 2027
 
-### Data 4 All Workshops
+### Reproducible Research Course
 
-- [Better Spreadsheets](/courses/better-spreadsheets/): Jan 29, 2027
+- [GitHub for Reproducible Research](github-research/): Feb 2, Feb 9, Feb 23, 2027
 
-### Reproducible Research Workshops
+### Data Deep Dives
 
-- [Intro to Git and GitHub](/courses/intro-to-git/): Feb 5, 2027 (1.5 hour workshop)
-- [Intermediate Git and GitHub(*)](/courses/intermediate-git/): Feb 12, 2027 (1.5 hour workshop)
-- [Making Code Ready for Publication(*)](/courses/making-code-ready/): Feb 26, 2027 (1.5 hour workshop)
-- [Package Management for R and Python(*)](/courses/package-management/): March 5, 2027 (1.5 hour workshop)
+We are excited to premiere two new Data Deep Dives for Winter. These sessions are self-contained and are designed to orient you to using CARDS sucessfully and beyond.
+
+- [Using Healthcare Data for Research](healthcare/): Feb 4, 2027
+- [Getting Started with Databricks and OMOP](databricks-omop/): Feb 11, 2027
+- [Building Computational Workflows](computational-workflows/): Feb 25
+
+
 """
 
 
 [[extra.seasons]]
 title = "Spring 2027"
 brief = "We finish our R and Python sequences with advanced use cases. Classes marked with an asterisk (*) have a prerequisite (see course page for more info)."
-text_md = """### Data Science Programming Classes and Workshops
+text_md = """### Data Science Programming Courses
+- [Bioconductor for Genomics](bioconductor.md): TBD
+- New Course: Leveraging AI for Data Science(*): TBD
+- [Machine Learning for Python(*)](/courses/machine-learning-python/): TBD
 
-- New Course: Leveraging AI for Data Science(*) April 19 - May 24, 2027
-- [Intro to R](/courses/intro-to-r/):  April 20 - May 25, 2027
-- [Machine Learning for Python(*)](/courses/machine-learning-python/): April 21 - May 26, 2027
-- TBD: April 22 - May 27, 2027
+### Data Deep Dives
 
-
-### Data 4 All Workshops
-
-- [Better Tables](/courses/better-tables/): April 30, May 7, 2027 (2-part workshop)
-
-### Scalable Computing Workshops
-
-- [Intro to Command Line](/courses/intro-to-command-line/): May 7, 2027 (1.5 hour workshop)
-- [Intro to FH Cluster computing(*)](/courses/intro-fh-cluster): May 14, 2027 (1.5 hour workshop)
+- [Using Healthcare Data for Research](/courses/healthcare/): date TBD
+- [Getting Started with Databricks and OMOP](/courses/databricks-omop/): date TBD
+- [Building Computational Workflows](/courses/computational-workflows/): date TBD
+- [Better Tables](/courses/better-tables/): (2-part session): date TBD
 
 """
 
