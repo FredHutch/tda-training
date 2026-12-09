@@ -19,6 +19,8 @@ text_md = """We offer courses year-round, and below is our the weekly schedule b
 
 Confused about where to start? Take a look at the [Class Catalog](/classes-workshops/) to see how the courses are sequenced.
 
+For CARDS Training, please look at the Data Deep Dive Sections below.
+
 We encourage students to take two classes with us to be eligible for our 1:1 mentorship program for our [Summer Capstone Project](/summer-capstone-project/) in Summer 2027. 
 """
 
@@ -40,7 +42,7 @@ row_md = [
   "[Intermediate R](@/courses/intermediate-r.md)",
   "[GitHub for Reproducible Research](@/courses/github-research.md)",
   "[Intermediate Python](@/courses/intermediate-python.md)",
-  "Data Deep Dives (See Below)",
+  "Data Deep Dives/CARDS Training (See Below)",
   "No events"
 ]
 
@@ -50,7 +52,7 @@ row_md = [
   "TBD",
   "[Bioconductor for Genomics](@/courses/bioconductor.md)",
   "[Machine Learning for Python](@/courses/machine-learning-python.md)",
-  "Data Deep Dives (See Below)",
+  "Data Deep Dives/CARDS Training (See Below)",
   "No Events"
 ]
 
@@ -86,12 +88,12 @@ text_md = """### Data Science Programming Courses
 
 - [GitHub for Reproducible Research](github-research/): Feb 2, Feb 9, Feb 23, 2027
 
-### Data Deep Dives
+### Data Deep Dives/CARDS Training
 
 We are excited to premiere two new Data Deep Dives for Winter. These sessions are self-contained and are designed to orient you to using CARDS sucessfully and beyond.
 
-- [Using Healthcare Data for Research](healthcare/): Feb 4, 2027
-- [Getting Started with Databricks and OMOP](databricks-omop/): Feb 11, 2027
+- [CARDS: Using Healthcare Data for Research](healthcare/): Feb 4, 2027
+- [CARDS: Getting Started with Databricks and OMOP](databricks-omop/): Feb 11, 2027
 - [Building Computational Workflows](computational-workflows/): Feb 25
 
 
@@ -106,10 +108,10 @@ text_md = """### Data Science Programming Courses
 - New Course: Leveraging AI for Data Science(*): TBD
 - [Machine Learning for Python(*)](/courses/machine-learning-python/): TBD
 
-### Data Deep Dives
+### Data Deep Dives/CARDS Training
 
-- [Using Healthcare Data for Research](/courses/healthcare/): date TBD
-- [Getting Started with Databricks and OMOP](/courses/databricks-omop/): date TBD
+- [CARDS: Using Healthcare Data for Research](/courses/healthcare/): date TBD
+- [CARDS: Getting Started with Databricks and OMOP](/courses/databricks-omop/): date TBD
 - [Building Computational Workflows](/courses/computational-workflows/): date TBD
 - [Better Tables](/courses/better-tables/): (2-part session): date TBD
 

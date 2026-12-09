@@ -11,7 +11,7 @@ registration_link = "https://forms.gle/y1ZqdkfbfcY4SJhg8"
 course_materials_link = "https://hutchdatascience.org/Intro_to_R/index.html"
 
 [extra.class_information]
-quarters_offered = "Fall 2026, Spring 2027"
+quarters_offered = "Fall 2026"
 dates = "Fall 2026: Mondays Sept 21 - Nov 2, 2026"
 time = "Mondays Noon - 1:30pm PT"
 time_commitment = "6 weeks of 1.5 hour classes and 1-2 hours of practice outside class."
