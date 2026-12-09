@@ -79,9 +79,9 @@ link_text = "More about Oshane"
 link_url = "https://oothomas.github.io/"
 +++
 
-## Other OCDO Resources
+## Other Accelerator Resources
 
-For a full description of our services visit the [official OCDO page](https://ocdo.fredhutch.org/).
+For a full description of our services visit the [official Acceleratory page](https://accelerator.fredhutch.org/).
 
 ## Contact Us
 

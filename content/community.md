@@ -23,7 +23,7 @@ We offer multiple ways of engaging with others in the Fred Hutch Data Science co
 
 ## Learning Community Values
 
-At the Data Science Lab, we are strong believers in the power of social learning. Our values are:
+At the Translational Data Accelerator, we are strong believers in the power of social learning. Our values are:
 
 1. Research doesn’t need to be lonely. We learn and work best with our peers.
 2. The ways that data impacts our work at Fred Hutch are wide and varied. There is no one right way, but there are best practices we can aspire to.
