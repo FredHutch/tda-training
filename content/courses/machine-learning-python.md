@@ -11,7 +11,7 @@ main_subtitle = """The course covers the framework of machine learning for predi
 course_materials_link = "https://hutchdatascience.org/Machine-Learning/"
 
 [extra.class_information]
-dates = "Spring 2027: April 21 - May 26"
+dates = "Spring 2027: TBD"
 time = "Wednesdays Noon - 1:30 pm PT"
 time_commitment = "6 weeks of 1.5 hour classes and 1-2 hours of practice outside class."
 audience = "The course is intended for researchers who want to implement basic machine learning models for small to large datasets in Python "

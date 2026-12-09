@@ -11,14 +11,14 @@ template = "index.html"
 [extra]
 sidebar_sections = ["top_card", "need_help"]
 
-hero_title = "Welcome to TDA Training"
+hero_title = "Welcome to Translational Data Accelerator Training"
 
 hero_subtitle = """
 The home of Training for the Fred Hutch Translational Data Acclerator"""
 
 main_title = """We offer training for members of the Fred Hutch Cancer Consortium"""
 
-main_text_md = """Translational Data Accelerator Training releases a variety of training, education, software and tooling that supports data science education in a number of scientific areas that are broadly applicable across the world, including the CARDS (Clinical And Research Data System) system."""
+main_text_md = """Fred Hutch [Translational Data Accelerator](https://accelerator.fredhutch.org/) (TDA) Training releases a variety of training, education, software and tooling that supports data science education in a number of scientific areas that are broadly applicable across the world, including the CARDS (Clinical And Research Data System) platform."""
 
 [[extra.cards]]
 title = "Explore our classes and workshops"
