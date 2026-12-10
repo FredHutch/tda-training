@@ -40,6 +40,18 @@ The link checker does not validate every URL in templates or TOML content fields
 
 Assuming you've already run `zola serve`, all changes should be immediately reflected on the site after saving the changes you've made. If you don't see the changes, kill the server and restart it.
 
+## Google Analytics
+
+GA4 is configured with `google_analytics_id` and `google_analytics_hostname`
+under `[extra]` in `config.toml`. The measurement ID is public, not a secret.
+Set the ID to an empty string to disable analytics.
+
+The shared `templates/base.html` adds the Google tag to every content page
+during `zola build`. It is omitted during `zola serve`. At runtime, the tag
+loads only on the configured hostname, so locally opened builds and preview
+deployments on other hosts do not send analytics. New page templates should
+inherit from `base.html` (directly or through `training-base.html`).
+
 ## Repository Structure
 
 There are three major directories to know about when editing content for this site:
