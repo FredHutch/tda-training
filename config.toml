@@ -32,6 +32,10 @@ include_content = true
 index_format = "fuse_json"
 
 [extra]
+# Leave the ID empty to disable analytics. Only this hostname is tracked.
+google_analytics_id = "G-TGV8MZGR8H"
+google_analytics_hostname = "tda-training.fredhutch.org"
+
 navbar_links = [
   { title = "Training", url = "/courses/" },
   { title = "Mailing List", url = "/connect/" },
