@@ -3,7 +3,7 @@ title="Frequently Asked Questions"
 template="learning.html"
 
 [extra]
-main_subtitle="Have a burning question for the Data Science Lab? Look below."
+main_subtitle="Have a burning question about training for the Translational Data Accelerator? Look below."
 sidebar_sections = ["contact_us", "need_help"]
 
 +++
@@ -85,7 +85,7 @@ We currently offer badges for the following courses:
 
 # Community
 
-## How do I keep in touch with what the Data Science Lab is Offering?
+## How do I keep in touch with what training the Translational Data Accelerator is Offering?
 
 We highly recommend that you [sign up for our newsletter](@/connect.md)! We post about upcoming courses, workshops, and related events such as Data Deep Dives, Co-Working, and Learning Communities. 
 
@@ -97,9 +97,3 @@ We highly recommend that you [sign up for our newsletter](@/connect.md)! We post
 
 [See here](@/community.md#learning-communities).
 
-## I'm confused about DaSL vs. OCDO
-
-You're not alone! As a rule of thumb:
-
-- The **Data Science Lab (DaSL)** is focused on outreach, training, and community. 
-- [**Office of the Chief Data Officer** (OCDO)](https://ocdo.fredhutch.org) is our official organization within Fred Hutch. DaSL operates as the outreach arm for OCDO.
