@@ -143,7 +143,7 @@ text_md = "[Look at our overview here ! >>>](/classes-workshops/)"
 
 [extra.link_card]
 title = "Find help and community"
-text_md = "OCDO manages other resources to find help"
+text_md = "The Translational Data Accelerator manages other resources to find help"
 
 [[extra.link_cards]]
 title = "Learn to use Fred Hutch Resources"

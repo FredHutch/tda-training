@@ -11,8 +11,8 @@ main_subtitle = """
 This Deep Dive helps Fred Hutch researchers and research staff translate approved research activities into governed access to healthcare data through CARDS. It focuses on the practical processes, reviews, approvals, and responsibilities involved in accessing, using, stewarding, and sharing data within and beyond CARDS environments."
 """
 
-#registration_link = ""
-course_materials_link = "https://hutchdatascience.org/healthcare/"
+registration_link = "https://forms.cloud.microsoft/r/AxKXQ5W2a0"
+#course_materials_link = "https://hutchdatascience.org/healthcare/"
 
 [extra.class_information]
 quarters_offered = "Winter 2027"

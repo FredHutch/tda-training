@@ -15,7 +15,7 @@ There are 3 main lessons over the 2-day session:
 - Lesson 3: Data Wrangling and Processing
 """
 
-#registration_link = "https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&token=eaad29cdca934a47993ad434cc29b4aa&id=6qNUAJSzi0GtGhdBOCMf1hDuvSx_AGVPt866e6biHr5UNU9BWkk5TzBBT0VBOThKSEYwRUY2VTlOSCQlQCN0PWcu&topview=Prefill"
+registration_link = "https://forms.cloud.microsoft/r/sZhs0acf0F"
 course_materials_link = "https://datacarpentry.github.io/genomics-workshop/"
 
 [extra.class_information]
@@ -29,25 +29,25 @@ audience = "The course is intended for researchers and staff who want to expand 
 objective="**Structure** your metadata, tabular data and information about the experiment. The metadata is the information about the experiment and the samples you’re sequencing."
 
 [[extra.learning_objectives]]
-objective="**Prepare** for, **understand**, **organize** and **store** the sequencing data that comes back from the sequencing center"
+objective="Lesson 1: **Prepare** for, **understand**, **organize** and **store** the sequencing data that comes back from the sequencing center"
 
 [[extra.learning_objectives]]
-objective="**Access** and **download** publicly available data that may need to be used in your bioinformatics analysis"
+objective="Lesson 1: **Access** and **download** publicly available data that may need to be used in your bioinformatics analysis"
 
 [[extra.learning_objectives]]
-objective="**Explain** organizing the files and documenting the workflow of your bioinformatics analysis"
+objective="Lesson 1: **Explain** organizing the files and documenting the workflow of your bioinformatics analysis"
 
 [[extra.learning_objectives]]
-objective="**Work** effectively on the command line, including navigating file systems, and moving, and copying files and data in a Linux system"
+objective="Lesson 2: **Work** effectively on the command line, including navigating file systems, and moving, and copying files and data in a Linux system"
 
 [[extra.learning_objectives]]
-objective="**Execute** and **write** scripts that process genomic files"
+objective="Lesson 2: **Execute** and **write** scripts that process genomic files"
 
 [[extra.learning_objectives]]
-objective="**Assess** quality of your sequencing data using quality control programs such as FastQC"
+objective="Lesson 3: **Assess** quality of your sequencing data using quality control programs such as FastQC"
 
 [[extra.learning_objectives]]
-objective="**Execute** and **automate** genomic utilities such as `bwa-mem` and `trimmomatic` on genomic data"
+objective="Lesson 3: **Execute** and **automate** genomic utilities such as `bwa-mem` and `trimmomatic` on genomic data"
 
 [[extra.faq]]
 question = "Can I work through the materials without taking the class?"

@@ -6,12 +6,12 @@ subtitle = "TDA Trainers"
 [[contact_us.people]]
 img = "images/ted-laderas.jpg"
 name = "Ted Laderas"
-email = "tladera2@fredhutch.org"
+email = "tda-training@fredhutch.org"
 
 [[contact_us.people]]
 img = "images/chris-lo.jpg"
 name = "Chris Lo"
-email = "clo2@fredhutch.org"
+email = "tda-training@fredhutch.org"
 
 [research_scientists]
 title = "Questions about materials from DaSL Research Scientists?"
@@ -57,7 +57,7 @@ text = "We have a community Slack channel for questions and answers, as well as 
 
 [[need_help.section]]
 title = "Get a 20 minute consult (Data House Call)"
-url = "https://ocdo.fredhutch.org/programs/dhc.html"
+url = "https://accelerator.fredhutch.org/programs/dhc.html"
 text = "If you need a little help troubleshooting, find the right resources, or figuring out the right question to ask, try a Data House Call."
 
 

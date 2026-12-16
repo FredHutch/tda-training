@@ -7,10 +7,12 @@ sidebar_sections = ["contact_us"]
 
 main_subtitle = """
 This introductory Deep Dive helps Fred Hutch staff onboard to Databricks , which is hosted on CARDS (Clinical and Research Data System), a secure data science computing platform. You will use Databricks notebooks to explore a small, synthetic clinical dataset with SQL and Python, and learn about the OMOP (Observational Medical Outcomes Partnership) data model. The session is designed for people who are new to both Databricks and OMOP and want a practical, low-risk starting point before working with governed institutional data resources.
+
+Note that this session requires learners to have completed the [AI Basics](https://fredhutch.csod.com/ui/lms-learning-details/app/course/3c3f56d5-b12f-493f-9cb6-c6fa616c35bb) (Link only works on Campus/VPN) course in Hutch Learning as well as acknowledge the [CARDS Acceptable Use Policy](https://cards.fredhutch.org/login/#acceptable-use-guidelines) (Link only works on Campus/VPN) in registration. **Registration for this session will close February 4**, as our team will need time in order to grant you access to the Databricks Training Environment.
 """
 
-#registration_link = "https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&token=eaad29cdca934a47993ad434cc29b4aa&id=6qNUAJSzi0GtGhdBOCMf1hDuvSx_AGVPt866e6biHr5UNU9BWkk5TzBBT0VBOThKSEYwRUY2VTlOSCQlQCN0PWcu&topview=Prefill"
-course_materials_link = "https://hutchdatascience.org/github-research/"
+registration_link = "https://forms.cloud.microsoft/r/AxKXQ5W2a0"
+#course_materials_link = "https://hutchdatascience.org/github-research/"
 
 [extra.class_information]
 quarters_offered = "Winter 2027"
@@ -18,6 +20,8 @@ dates = "Feb 24, 2027"
 time = "Noon - 1:30 pm PT"
 time_commitment = "1.5 hours"
 audience = "The course is intended for researchers and staff who want to programmatically access and work with data on the CARDS platform. Some familiarity with Python and/or SQL is recommended."
+prerequisites_text = "Acknowledgement of the Acceptable Use Policy and completion of AI Basics in Hutch Learning (see above)"
+prerequisites_link = "https://cards.fredhutch.org/login/#acceptable-use-guidelines"
 
 [[extra.learning_objectives]]
 objective = "**Describe** what Databricks notebooks are and how they support exploratory and reproducible data analysis."
@@ -39,7 +43,6 @@ objective="**Run** a simple Python cell that reads or uses query results and pro
 
 [[extra.learning_objectives]]
 objective ="**Identify** appropriate next steps, documentation, training, and consultation pathways for deeper work with Databricks, OMOP, or institutional data resources."
-
 
 [[extra.faq]]
 question = "How often is this workshop taught?"

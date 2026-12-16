@@ -15,7 +15,7 @@ The course is divided into 3 sessions. Feel free to attend the sessions that int
 **Session 3: Making Code Ready for Publication**. Code is an important product to share for publication. There are numerous benefits to sharing your code, including for your career and because publications now require it. In this session, we will discuss ways to share analysis code in your publication, from sharing scripts and notebooks on github, to making your code executable via systems such as binder.org, to packaging your code to share with others as a software package.
 """
 
-#registration_link =
+registration_link = "https://forms.cloud.microsoft/r/8SiRxEJnuB"
 course_materials_link = "https://hutchdatascience.org/github-research/"
 
 [extra.class_information]
