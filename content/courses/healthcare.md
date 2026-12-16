@@ -12,7 +12,7 @@ This Deep Dive helps Fred Hutch researchers and research staff translate approve
 """
 
 registration_link = "https://forms.cloud.microsoft/r/AxKXQ5W2a0"
-#course_materials_link = "https://hutchdatascience.org/healthcare/"
+course_materials_link = "../content-in-development"
 
 [extra.class_information]
 quarters_offered = "Winter 2027"

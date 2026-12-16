@@ -9,8 +9,8 @@ main_subtitle = """
 Many research analyses involve running the same series of steps repeatedly across multiple samples or datasets. Computational workflows help organize and automate these processes so that analyses become scalable, reproducible, and easier to share.
 """
 
-registration_link = "https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&token=eaad29cdca934a47993ad434cc29b4aa&id=6qNUAJSzi0GtGhdBOCMf1hDuvSx_AGVPt866e6biHr5UNU9BWkk5TzBBT0VBOThKSEYwRUY2VTlOSCQlQCN0PWcu&topview=Prefill"
-# course_materials_link = "https://hutchdatascience.org/github-research/"
+registration_link = "https://forms.cloud.microsoft/r/8SiRxEJnuB"
+course_materials_link = "../content-in-development"
 
 [extra.class_information]
 quarters_offered = "Winter 2027"
