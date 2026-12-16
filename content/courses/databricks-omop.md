@@ -16,7 +16,7 @@ course_materials_link = "../content-in-development"
 
 [extra.class_information]
 quarters_offered = "Winter 2027"
-dates = "Feb 24, 2027"
+dates = "Feb 11, 2027"
 time = "Noon - 1:30 pm PT"
 time_commitment = "1.5 hours"
 audience = "The course is intended for researchers and staff who want to programmatically access and work with data on the CARDS platform. Some familiarity with Python and/or SQL is recommended."
